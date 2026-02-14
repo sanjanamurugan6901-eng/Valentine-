@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mama ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+body{
+  margin:0;
+  padding:0;
+  font-family:'Poppins','Segoe UI Emoji','Apple Color Emoji',sans-serif;
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+#slideshow{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  transition:1s;
+}
+
+/* Dark overlay for cinematic effect */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  z-index:-1;
+}
+
+.container{
+  text-align:center;
+  padding:20px;
+  backdrop-filter: blur(8px);
+}
+
+h1{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:20px;
+  text-shadow:0 0 15px rgba(255,0,100,0.8);
+}
+
+button{
+  padding:12px 28px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yesBtn{
+  background:#ff0055;
+  color:white;
+  box-shadow:0 0 20px rgba(255,0,85,0.8);
+}
+
+#noBtn{
+  background:white;
+  color:#ff0055;
+  position:absolute;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#loveMessage{
+  margin-top:20px;
+  font-size:20px;
+  display:none;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+audio{
+  display:none;
+}
+
+/* Optional floating hearts animation */
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation: float 4s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0% {transform: translateY(0) scale(1);}
+  50% {transform: translateY(-200px) scale(1.3);}
+  100% {transform: translateY(-400px) scale(1);}
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<img id="slideshow" src="https://i.imgur.com/EJlJyFO.jpeg">
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>Sanjay ❤️<br>Will You Be My Valentine? 💕</h1>
+
+<button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+<button id="noBtn" onmouseover="moveNo()">No 😜</button>
+
+<div id="loveMessage">
+  <p>Oiii Chellameyyy 😘</p>
+  <p>I Love You Soo Much da Mama ❤️</p>
+  <p>Forever Yours, Sanjana 💕</p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/8n4ngo.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+// Slideshow photos
+var photos = [
+"https://i.imgur.com/EJlJyFO.jpeg",
+"https://i.imgur.com/zoKJQrN.jpeg",
+"https://i.imgur.com/pFEJBP6.jpeg",
+"https://i.imgur.com/rKekm7a.jpeg",
+"https://i.imgur.com/kr61RWr.jpeg",
+"https://i.imgur.com/ktWukQJ.jpeg",
+"https://i.imgur.com/hLCFnYV.jpeg",
+"https://i.imgur.com/fMriZUg.jpeg",
+"https://i.imgur.com/DWCsR7a.jpeg",
+"https://i.imgur.com/FoFKQE1.jpeg",
+"https://i.imgur.com/OwSPgaH.jpeg",
+"https://i.imgur.com/EJTL1vD.jpeg",
+"https://i.imgur.com/1D4Ai7V.jpeg",
+"https://i.imgur.com/8R2AivS.jpeg"
+];
+
+var i = 0;
+setInterval(function(){
+  i++;
+  if(i >= photos.length){ i = 0; }
+  document.getElementById("slideshow").src = photos[i];
+}, 3000);
+
+// Yes button
+function sayYes(){
+  document.getElementById("loveMessage").style.display="block";
+  createHearts(); // Start floating hearts
+}
+
+// No button moves away
+function moveNo(){
+  var button=document.getElementById("noBtn");
+  var x=Math.random()*(window.innerWidth-100);
+  var y=Math.random()*(window.innerHeight-100);
+  button.style.left=x+"px";
+  button.style.top=y+"px";
+}
+
+// Music autoplay
+function playMusic(){
+  document.getElementById("bgMusic").play();
+}
+
+// Floating hearts
+function createHearts(){
+  for(let j=0;j<15;j++){
+    let heart = document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.animationDuration=(2+Math.random()*3)+'s';
+    heart.innerHTML='❤️';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
